@@ -6,9 +6,9 @@
 
 **This is my backend learning repository.** I am starting from a working Korean reading product and using it as the base for learning backend engineering in public — API design, PostgreSQL data modelling, authentication, transactional answer handling, adaptive practice, testing, and deployment.
 
-The long-term goal is to turn Hanbit from a browser-only app into a **multi-user adaptive reading platform**, with the backend as the core engineering challenge. Follow the plan in [`BACKEND-ROADMAP.md`](BACKEND-ROADMAP.md).
+The long-term goal is to turn Hanbit from a browser-only app into a **multi-user adaptive reading platform**, with the backend as the core engineering challenge. The plan targets **Go + Gin + PostgreSQL** (with pgx, sqlc, and Goose); follow it in [`BACKEND-ROADMAP.md`](BACKEND-ROADMAP.md).
 
-**Current status:** the complete frontend, curriculum, tests, and QA from the initial build are available. The backend is the next phase and is **not implemented yet** — progress is still stored in the browser only.
+**Current status:** the complete frontend, curriculum, tests, and QA from the initial build are available. The Go + Gin backend is the next phase and is **not implemented yet** — progress is still stored in the browser only.
 
 The current site is built with plain HTML, CSS, and ES-module JavaScript (no framework or build step), served by a lightweight Node static server.
 
