@@ -1,0 +1,44 @@
+agy : root agent idle; waiting for 1 background task(s) to finish
+At line:5 char:5
++ "@; agy -p $prompt --model gemini-4-hydrogen-xhigh --effort xhigh --m ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (root agent idle...sk(s) to finish:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Running the full Playwright end-to-end test suite in Chrome now and waiting for it to finish.
+Re-running the Playwright test suite after fixing mobile flex-direction and grid sizing.
+Running the final `npm test` verification suite (including `360px` mobile checks) and waiting for results.
+Built **Hanbit (한빛)** — a self-contained, responsive Korean reading practice web app for absolute beginners, runnable with `npm start` and verified with `npm test`.
+
+### What Was Built
+
+- **Static App Shell & Editorial Design**: [index.html](file:///D:/DumbAh%20Project/ComprehensiveKorean/index.html), [styles.css](file:///D:/DumbAh%20Project/ComprehensiveKorean/styles.css)
+  - Warm archival paper palette, deep forest-green desktop sidebar (`>= 960px`), mobile top header + bottom navigation (`< 960px`), `>= 44px` interactive touch targets, inline SVG icons, `prefers-reduced-motion` support, and visible `:focus-visible` outlines.
+- **Curriculum, Graded Readings, Vocabulary & Question Bank**: [data.js](file:///D:/DumbAh%20Project/ComprehensiveKorean/data.js)
+  - **4 Units × 12 Lessons (`l01`–`l12`)**: Starter vowels (`ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ`) and silent placeholder `ㅇ`, first five consonants (`ㄱ ㄴ ㅁ ㅅ ㅇ`), syllable block anatomy, remaining plain/aspirated/tense consonants, y-vowels + `ㅐ/ㅔ` + common blends (`ㅘ ㅝ ㅢ`), `받침` final sounds and silent-initial vs. final-`-ng` `ㅇ`, people & greetings, everyday things & places, `-아요/-어요` action verbs, `은/는` & `이/가` markers, `이에요/예요` & `있어요/없어요`, and a guided 7-sentence passage (*오늘 아침*) in Lesson 12. Each lesson has multi-part explanations, Hangul tiles, tips/comparisons, and 3 quick checks (36 lesson questions total).
+  - **9 Original Graded Readings (`r01`–`r09`)**: 3 passages per level (*First words*, *Short reads*, *Little stories*), each presented sentence-by-sentence with clickable phrase glosses, *Words to notice*, per-sentence and sequential **Play all** audio, natural English and romanization toggles, 3–4 comprehension questions (31 reading questions total), and finish/read-again controls.
+  - **70 Vocabulary Entries (`w01`–`w70`)** across lessons and readings with romanization, notes, and example phrases.
+  - **169-Question Pool** with stable IDs (36 lesson checks, 31 reading questions, 32 curated skill checks, and 70 deterministic vocabulary questions).
+- **Application Logic, Hash Routing & Persistence**: [app.js](file:///D:/DumbAh%20Project/ComprehensiveKorean/app.js)
+  - Hash routing across `#/today`, `#/path`, `#/lesson/:id`, `#/readings`, `#/reading/:id`, `#/practice`, `#/practice/match`, `#/wordbook`, and `#/progress` with browser back support.
+  - Defensive `localStorage` persistence under schema version `1` (`hanbit.study.v1`), starting completely at zero for a fresh visitor.
+  - **Practice Studio**: Adaptive 8-question Smart Mix, skill-specific drills (*Hangeul*, *Words*, *Sentences*, *Reading*) with beginner-friendly readiness guidance on early attempts, a persistent **Review my mistakes** queue, and a 6-pair Korean ↔ English matching game.
+  - **Wordbook**: Live search, topic & known-status filters, persistent `"I know this"` toggles, and a flashcard review flow.
+  - **Progress**: Real computed totals for lessons, readings, questions answered, accuracy, consecutive-day streak, 14-day activity bars, per-skill accuracy, and an in-app confirmed **Reset all progress** dialog.
+  - **Audio**: Web Speech API (`ko-KR`, rate `0.78`) with cancellation before playback so **Play all** and individual triggers never overlap, plus a non-blocking banner notice when a browser lacks speech synthesis or a Korean voice.
+- **Static Server & Docs**: [server.mjs](file:///D:/DumbAh%20Project/ComprehensiveKorean/server.mjs), [package.json](file:///D:/DumbAh%20Project/ComprehensiveKorean/package.json), [README.md](file:///D:/DumbAh%20Project/ComprehensiveKorean/README.md)
+  - Serves on port `4173` by default (honors `PORT` env var and `--port`), enforces path-containment (`404` on traversal or non-public files like `package.json`), and returns `204` for `/favicon.ico`.
+
+### What Was Tested & Observed
+
+- **`npm test`** ([tests/e2e.mjs](file:///D:/DumbAh%20Project/ComprehensiveKorean/tests/e2e.mjs)) — ran after the final edit and exited with code `0`:
+  - Data invariants verified: 4 units, 12 lessons, 9 readings (3 per level), 70 vocab words, 169 unique valid questions, and every reading gloss phrase matched in passage sentences.
+  - Server checks verified MIME types (`text/html`, `text/css`, `application/javascript`) and `404` on `/%2e%2e/package.json` and `/package.json`.
+  - Chrome Playwright tests (`C:\Program Files\Google\Chrome\Application\chrome.exe`) passed with **0 console/page/HTTP errors** across desktop (`1440×1000`) and mobile (`390×844` plus `360×800` overflow sweep), exercising: fresh zero-progress state, Learning Path, Lesson 1 audio + wrong-retry-correct quiz flow + completion surviving reload, Lesson 6 & Lesson 12 deep links + browser back, Reading Room filtering, gloss inspector, English toggle, Play-all/Stop toggle, reading completion persistence, Practice beginner guard, 8-question Smart Mix results, mistake review clearing, 6-pair Word Match, Wordbook search/filter/known-toggle persistence/flashcards, Progress metrics, and Reset modal cancel + confirm.
+- **`server.mjs` default start check**: Verified `node server.mjs` binds `http://127.0.0.1:4173` and returns HTTP `200` on `GET /`.
+- **Screenshots inspected**: Captured 15 desktop and mobile full-page PNGs in [screenshots/](file:///D:/DumbAh%20Project/ComprehensiveKorean/screenshots). Caught and fixed an initial `390px` horizontal overflow caused by missing `flex-direction: column` on `.app-shell` below `960px` and `min-width: 0` on grid/chart items.
+
+### Limitations / Notes
+
+- **Korean TTS voice dependency**: Web Speech audio uses the visitor's browser/OS `ko-KR` voices. In headless Chrome on this machine (where no Korean OS TTS voice pack was detected), audio triggers display the graceful romanization fallback notice and step through visual highlights cleanly without errors.
+- **Full-page mobile screenshots**: Because `.mobile-nav` uses `position: fixed; bottom: 0`, Playwright's stitched `fullPage: true` mobile captures show the fixed bottom bar at the first viewport boundary (`~844px`), while in an interactive mobile viewport it stays anchored cleanly at the bottom of the screen.

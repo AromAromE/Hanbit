@@ -1,0 +1,21 @@
+node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs (keep the two public test/run records under evidence)
+*.log
+!evidence/agy-run-output.log
+!evidence/final-test-output.log
+
+# Local editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated coverage and build output
+coverage/
+dist/

@@ -1,0 +1,17 @@
+{
+  "name": "hanbit-korean-reader",
+  "version": "1.0.0",
+  "description": "Hanbit (한빛) — An editorial Korean reading practice and Hangeul learning site for absolute beginners.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/e2e.mjs && node tests/ux-regressions.mjs && node tests/accessibility.mjs && node tests/link-audit.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:ux": "node tests/ux-regressions.mjs",
+    "test:a11y": "node tests/accessibility.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1"
+  }
+}

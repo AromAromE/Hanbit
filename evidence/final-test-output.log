@@ -1,0 +1,31 @@
+
+> hanbit-korean-reader@1.0.0 test
+> node tests/e2e.mjs && node tests/ux-regressions.mjs && node tests/accessibility.mjs && node tests/link-audit.mjs
+
+[OK] Data invariants verified: 4 units, 12 lessons, 9 readings, 70 vocab words, 169 questions.
+[OK] Server MIME types and traversal protection verified.
+[OK] All desktop (1440x1000) & mobile (390x844) browser tests passed with 0 errors!
+[OK] Independent UX regressions passed: skip link, keyboard quiz, readiness guards, practice navigation, flashcards, corrupt storage, 404, and mobile session.
+
+[today] 0 axe rule(s) flagged, 0 serious/critical
+
+[path] 0 axe rule(s) flagged, 0 serious/critical
+
+[lesson] 0 axe rule(s) flagged, 0 serious/critical
+
+[readings] 0 axe rule(s) flagged, 0 serious/critical
+
+[reading] 0 axe rule(s) flagged, 0 serious/critical
+
+[practice] 0 axe rule(s) flagged, 0 serious/critical
+
+[wordbook] 0 axe rule(s) flagged, 0 serious/critical
+
+[progress] 0 axe rule(s) flagged, 0 serious/critical
+
+[practice-quiz] 0 axe rule(s) flagged
+
+SERIOUS_OR_CRITICAL_TOTAL=0
+[OK] axe-core WCAG 2.1 A/AA automated audit passed on all audited views.
+Routes checked: 28; distinct internal links: 27; unknown links: 0
+[OK] All internal hash links on every route resolve to a real view.
