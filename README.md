@@ -12,6 +12,10 @@ The long-term goal is to turn Hanbit from a browser-only app into a **multi-user
 
 The current site is built with plain HTML, CSS, and ES-module JavaScript (no framework or build step), served by a lightweight Node static server.
 
+### How the starting point was built
+
+The initial static frontend and its test harness were generated with Google Antigravity CLI (`agy`) from the brief in [`BRIEF.md`](BRIEF.md), then independently reviewed and corrected with AI-assisted QA. The findings and fixes are documented in [`QA-REPORT.md`](QA-REPORT.md). I am not presenting the initial frontend as hand-written work — the backend phase is where my own learning work begins, and I will document what I build, test, and learn at each milestone.
+
 ## Quick Start
 
 ### Requirements
